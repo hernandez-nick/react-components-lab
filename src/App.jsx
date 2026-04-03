@@ -1,22 +1,7 @@
 import React from 'react'
-
-const App = () => {
-  return (
-    <>
-    <h1>Local Weather</h1>
-    <section>
-      {weatherForecasts.map((forecast) => (
-        <article key={forecast.day}>
-          <h2>{forecast.day}</h2>
-          <img src={forecast.img} alt={forecast.imgAlt} />
-          <p>{forecast.conditions}</p>
-          <p>{forecast.time}</p>
-        </article>
-      ))}
-    </section>
-    </>
-  )
-}
+import WeatherForecast from './components/WeatherForecast/WeatherForecast.jsx'
+import WeatherData from './components/WeatherForecast/WeatherData.jsx'
+import WeatherIcon from './components/WeatherForecast/WeatherIcon.jsx'
 
 const weatherForecasts = [
   {
@@ -56,5 +41,25 @@ const weatherForecasts = [
   },
 ];
 
+
+const App = () => {
+  return (
+    <>
+      <h1>Local Weather</h1>
+      <section>
+        {weatherForecasts.map((forecast, index) => (
+          <WeatherForecast
+            key={forecast.id}
+            day={forecast.day}
+            img={forecast.img}
+            imgAlt={forecast.imgAlt}
+            conditions={forecast.conditions}
+            time={forecast.time}
+          />
+        ))}
+      </section>
+    </>
+  );
+}
 
 export default App
